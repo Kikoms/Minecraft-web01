@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>桃花仙境｜第一人稱地圖導覽</title>
+  <meta name="description" content="以第一人稱視角漫遊桃花仙境：桃源村、千年神桃樹、七重桃花塔、蓬萊浮島與青嵐峰。">
+  <meta name="theme-color" content="#1a1230">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffa6c4' d='M16 2 30 9 16 16 2 9z'/%3E%3Cpath fill='%238b5a2b' d='M2 9 16 16v14L2 23z'/%3E%3Cpath fill='%236e4520' d='M30 9 16 16v14l14-7z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Silkscreen&display=swap">
+  <style>
+    :root {
+      --peach: #ff8fb1;
+      --peach-2: #ffc2d4;
+      --ink: rgba(12, 8, 22, .72);
+      --font: "Noto Sans TC", system-ui, "Microsoft JhengHei", "PingFang TC", sans-serif;
+      --font-px: "Silkscreen", "Noto Sans TC", monospace;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #f3c9d6; font-family: var(--font); color: #fff; }
+    #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+    #view.dragging { cursor: grabbing; }
+    .hud { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+    .hud > * { pointer-events: auto; }
+    .px-box {
+      background: var(--ink);
+      box-shadow: 0 -3px 0 rgba(255, 255, 255, .18), 0 3px 0 rgba(255, 255, 255, .18), -3px 0 0 rgba(255, 255, 255, .18), 3px 0 0 rgba(255, 255, 255, .18);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+
+    .tl { position: absolute; left: max(16px, env(safe-area-inset-left)); top: 16px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+    .back { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; margin: 3px; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; }
+    .back:hover { background: rgba(120, 30, 70, .8); }
+    .loc { margin: 3px; padding: 12px 18px 12px 16px; min-width: 200px; transition: opacity .3s; }
+    .loc small { display: block; font-size: 11px; letter-spacing: .12em; color: var(--peach-2); }
+    .loc strong { display: block; font-size: 24px; font-weight: 900; letter-spacing: .08em; line-height: 1.3; text-shadow: 2px 2px 0 rgba(0, 0, 0, .4); }
+    .loc span { font-size: 13px; color: #e6dcef; }
+    .loc.flash { animation: flash .6s steps(3); }
+    @keyframes flash { 50% { opacity: .35; } }
+
+    .compass { position: absolute; left: 50%; top: 16px; width: min(360px, 46vw); height: 34px; transform: translateX(-50%); overflow: hidden; margin: 3px; }
+    .compass-strip { position: absolute; top: 0; left: 50%; height: 100%; display: flex; align-items: center; white-space: nowrap; font-family: var(--font-px); font-size: 12px; color: #e9e0f2; }
+    .compass-strip span { display: inline-block; width: 30px; text-align: center; }
+    .compass-strip span.major { color: var(--peach); font-family: var(--font); font-weight: 900; font-size: 15px; }
+    .compass::after { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 8px; margin-left: -1px; background: var(--peach); }
+
+    .tr { position: absolute; right: max(16px, env(safe-area-inset-right)); top: 16px; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+    .minimap { margin: 3px; padding: 6px; }
+    .minimap canvas { display: block; width: 168px; height: 168px; image-rendering: pixelated; }
+    .minimap-title { display: flex; justify-content: space-between; margin: 0 2px 4px; font-size: 11px; color: var(--peach-2); letter-spacing: .1em; }
+    .coords { margin: 3px; padding: 6px 12px; font-family: var(--font-px); font-size: 12px; letter-spacing: .04em; }
+
+    .crosshair { position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; transform: translate(-50%, -50%); pointer-events: none; mix-blend-mode: difference; }
+    .crosshair::before, .crosshair::after { content: ""; position: absolute; background: #fff; }
+    .crosshair::before { left: 9px; top: 0; width: 2px; height: 20px; }
+    .crosshair::after { top: 9px; left: 0; width: 20px; height: 2px; }
+
+    .bl { position: absolute; left: max(16px, env(safe-area-inset-left)); bottom: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .mode-btn { margin: 3px; padding: 10px 16px; border: 0; color: #fff; font: 700 14px/1.2 var(--font); cursor: pointer; }
+    .mode-btn b { color: var(--peach); }
+    .mode-btn:hover { background: rgba(120, 30, 70, .8); }
+    .hint { margin: 3px; padding: 8px 14px; font-size: 13px; line-height: 1.7; color: #eee6f6; max-width: 440px; }
+    .hint kbd { display: inline-block; min-width: 22px; padding: 0 5px; margin: 0 1px; background: rgba(255, 255, 255, .16); font-family: var(--font-px); font-size: 11px; text-align: center; }
+
+    .touch { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: 18px; display: none; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(2, 56px); gap: 8px; }
+    .touch button { border: 0; margin: 3px; color: #fff; font: 700 14px var(--font); touch-action: none; user-select: none; -webkit-user-select: none; }
+    .touch button:active, .touch button.on { background: rgba(255, 143, 177, .55); }
+    @media (pointer: coarse) {
+      .touch { display: grid; }
+      .hint .kb { display: none; }
+    }
+    @media (max-width: 640px) {
+      .compass { top: 70px; width: 70vw; }
+      .loc { min-width: 0; padding: 8px 12px; }
+      .loc strong { font-size: 18px; }
+      .minimap canvas { width: 108px; height: 108px; }
+      .coords { display: none; }
+      .hint { display: none; }
+    }
+
+    .loading { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; background: linear-gradient(180deg, #3d2463, #d4607f 70%, #ffb08f); transition: opacity .6s; }
+    .loading.done { opacity: 0; pointer-events: none; }
+    .loading-box { padding: 26px 32px; text-align: center; }
+    .loading-box strong { display: block; margin-bottom: 8px; font-size: 22px; font-weight: 900; letter-spacing: .1em; }
+    .loading-box p { margin: 0; color: #f3e6f0; font-size: 14px; }
+    .loading-bar { width: 220px; height: 12px; margin: 16px auto 0; padding: 2px; background: rgba(0, 0, 0, .4); }
+    .loading-bar span { display: block; height: 100%; width: 30%; background: var(--peach); animation: load 1.2s steps(6) infinite; }
+    @keyframes load { from { margin-left: 0; } to { margin-left: 70%; } }
+    .loading.error .loading-bar { display: none; }
+
+    /* 截圖模式：隱藏操作提示 */
+    .shot .bl, .shot .touch, .shot .back { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="view" aria-label="桃花仙境第一人稱 3D 地圖"></canvas>
+
+  <div class="hud">
+    <div class="tl">
+      <a class="back px-box" href="index.html">← 返回官網</a>
+      <div class="loc px-box" id="loc" aria-live="polite">
+        <small>目前位置</small>
+        <strong id="locName">桃源村</strong>
+        <span id="locSub">新手村・主城</span>
+      </div>
+    </div>
+
+    <div class="compass px-box" aria-hidden="true"><div class="compass-strip" id="compass"></div></div>
+
+    <div class="tr">
+      <div class="minimap px-box">
+        <div class="minimap-title"><span>桃花仙境</span><span>地圖</span></div>
+        <canvas id="minimap" width="192" height="192" aria-label="小地圖"></canvas>
+      </div>
+      <div class="coords px-box" id="coords">X 0 · Y 0 · Z 0</div>
+    </div>
+
+    <div class="crosshair" aria-hidden="true"></div>
+
+    <div class="bl">
+      <button class="mode-btn px-box" id="modeBtn" type="button">自動導覽中・<b>點此自由探索</b></button>
+      <p class="hint px-box"><span class="kb"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動　<kbd>空白</kbd> 上升　<kbd>Shift</kbd> 下降　<kbd>Ctrl</kbd> 加速　<kbd>T</kbd> 切換導覽<br></span>按住滑鼠（或手指）拖曳畫面即可轉動視角</p>
+    </div>
+
+    <div class="touch" id="touch">
+      <button class="px-box" type="button" data-key="KeyQ">上升</button>
+      <button class="px-box" type="button" data-key="KeyW">前進</button>
+      <button class="px-box" type="button" data-key="KeyE">下降</button>
+      <button class="px-box" type="button" data-key="KeyA">左</button>
+      <button class="px-box" type="button" data-key="KeyS">後退</button>
+      <button class="px-box" type="button" data-key="KeyD">右</button>
+    </div>
+  </div>
+
+  <div class="loading" id="loading">
+    <div class="loading-box px-box">
+      <strong>桃花仙境</strong>
+      <p>正在生成地圖，請稍候…</p>
+      <div class="loading-bar"><span></span></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>

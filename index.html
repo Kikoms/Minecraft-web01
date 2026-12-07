@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>桃花仙境｜Minecraft 仙俠 RPG 伺服器官方網站</title>
+  <meta name="description" content="桃花仙境是一座 Minecraft 原創仙俠 RPG 伺服器：六大職業、三階轉職、秘境副本、世界妖王、宗門戰與生活技能。提供即時伺服器狀態、第一人稱地圖預覽、贊助說明（NT$1 = 1 點）與客服資訊。">
+  <meta name="theme-color" content="#0d1016">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="桃花仙境｜Minecraft 仙俠 RPG 伺服器">
+  <meta property="og:description" content="六大職業、三階轉職、秘境副本與世界妖王，一起守護仙境的春天。">
+  <meta property="og:image" content="images/map-preview.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffa6c4' d='M16 2 30 9 16 16 2 9z'/%3E%3Cpath fill='%238b5a2b' d='M2 9 16 16v14L2 23z'/%3E%3Cpath fill='%236e4520' d='M30 9 16 16v14l14-7z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Silkscreen:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- ================= 導覽列 ================= -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="桃花仙境 首頁">
+        <svg class="logo-cube" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M16 2 30 9 16 16 2 9Z" fill="#ffa6c4"/>
+          <path d="M9 5.5 11 6.5 9 7.5 7 6.5Z M21 6 23 7 21 8 19 7Z M16 10 18 11 16 12 14 11Z" fill="#ffe1ea"/>
+          <path d="M2 9 16 16V30L2 23Z" fill="#8b5a2b"/>
+          <path d="M30 9 16 16V30L30 23Z" fill="#6e4520"/>
+          <path d="M2 9 16 16V19.5L2 12.5Z" fill="#f28bb0"/>
+          <path d="M30 9 16 16V19.5L30 12.5Z" fill="#d46b93"/>
+        </svg>
+        <span class="brand-text">
+          <strong data-cfg="serverName">桃花仙境</strong>
+          <small data-cfg="serverNameEn">PEACH BLOSSOM REALM</small>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="主要導覽">
+        <a href="#about">介紹</a>
+        <a href="#classes">職業</a>
+        <a href="#map">地圖</a>
+        <a href="#world">副本</a>
+        <a href="#guide">新手指南</a>
+        <a href="#sponsor" class="nav-sponsor">贊助說明</a>
+        <a href="#download">下載</a>
+        <a href="#support">客服</a>
+      </nav>
+      <a class="nav-status" href="#home" title="伺服器即時狀態">
+        <span class="dot" aria-hidden="true"></span>
+        <span data-status="mini">查詢中…</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="開啟選單">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= 首屏 ================= -->
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero-art" aria-hidden="true">
+        <svg class="hero-stars" preserveAspectRatio="none"></svg>
+        <div class="hero-glow"></div>
+        <div class="hero-sun"></div>
+        <svg class="ridge ridge-far" preserveAspectRatio="none" shape-rendering="crispEdges"></svg>
+        <svg class="ridge ridge-mid" preserveAspectRatio="none" shape-rendering="crispEdges"></svg>
+        <svg class="ridge ridge-near" preserveAspectRatio="none" shape-rendering="crispEdges"></svg>
+        <div class="petals"></div>
+        <div class="hero-ground"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">MINECRAFT · 仙俠 RPG 伺服器</p>
+          <h1 class="hero-title" id="heroTitle" data-cfg="serverName">桃花仙境</h1>
+          <p class="hero-en" data-cfg="serverNameEn">PEACH BLOSSOM REALM</p>
+          <p class="hero-lead">穿過落英繽紛的桃林古道，便是與世隔絕的仙境。如今幽冥濁氣侵蝕神桃、桃花漸謝——選擇你的道途、結伴闖蕩秘境，成為守護仙境的修行者。</p>
+          <div class="ip-box">
+            <span class="ip-label">伺服器 IP</span>
+            <code class="ip-value" data-cfg="serverAddress">play.example.com</code>
+            <button class="btn btn-sm btn-gold" type="button" data-copy="ip">複製 IP</button>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-green btn-lg" href="https://www.minecraft.net/zh-hant/download" data-cfg-href="downloadUrl" target="_blank" rel="noopener">下載 Minecraft</a>
+            <a class="btn btn-ghost btn-lg" href="map.html">第一人稱看地圖</a>
+          </div>
+          <p class="hero-note">支援 <span data-cfg="version">Java 版 1.20.4 – 1.21.x</span>｜需使用正版帳號</p>
+        </div>
+
+        <aside class="status-card pixel-box" aria-label="伺服器即時狀態">
+          <div class="status-head">
+            <span class="status-title"><span class="dot" aria-hidden="true"></span>伺服器狀態</span>
+            <span class="status-badge" data-status="badge">查詢中</span>
+          </div>
+          <div class="status-count">
+            <span class="count-num" data-status="online">--</span>
+            <span class="count-max">/ <span data-status="max">--</span></span>
+          </div>
+          <p class="count-label">目前線上玩家（每 <span data-cfg="refreshSeconds">60</span> 秒自動更新）</p>
+          <div class="status-bar" aria-hidden="true"><span data-status="bar"></span></div>
+          <dl class="status-meta">
+            <div><dt>伺服器版本</dt><dd data-status="version">—</dd></div>
+            <div><dt>最後更新</dt><dd data-status="time">—</dd></div>
+          </dl>
+          <p class="status-hint" data-status="hint" hidden></p>
+          <button class="btn btn-sm btn-ghost btn-block" type="button" data-action="refresh">重新整理</button>
+        </aside>
+      </div>
+    </section>
+
+    <div class="stat-band">
+      <div class="container stat-row">
+        <div class="stat"><b>6</b><span>大職業</span></div>
+        <div class="stat"><b>3</b><span>階轉職</span></div>
+        <div class="stat"><b>Lv.120</b><span>等級上限</span></div>
+        <div class="stat"><b>7</b><span>大區域</span></div>
+        <div class="stat"><b>6</b><span>座秘境副本</span></div>
+      </div>
+    </div>
+
+    <!-- ================= 加入方式 ================= -->
+    <section class="section" id="join">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">HOW TO JOIN</p>
+          <h2>三步驟，立即入境</h2>
+          <p>只要有正版 Minecraft Java 版，幾分鐘內就能踏入<span data-cfg="serverName">桃花仙境</span>。</p>
+        </header>
+        <ol class="steps">
+          <li class="step pixel-box reveal">
+            <span class="step-no">01</span>
+            <h3>下載正版 Minecraft</h3>
+            <p>前往 Minecraft 官方網站下載啟動器，並使用 Microsoft 帳號登入。</p>
+            <a class="step-link" href="https://www.minecraft.net/zh-hant/download" data-cfg-href="downloadUrl" target="_blank" rel="noopener">前往官方網站下載 →</a>
+          </li>
+          <li class="step pixel-box reveal">
+            <span class="step-no">02</span>
+            <h3>選擇遊戲版本</h3>
+            <p>在啟動器選擇 Minecraft: Java Edition，建議使用 <span data-cfg="version">Java 版 1.20.4 – 1.21.x</span>。</p>
+          </li>
+          <li class="step pixel-box reveal">
+            <span class="step-no">03</span>
+            <h3>加入伺服器</h3>
+            <p>進入「多人遊戲」→「新增伺服器」，貼上以下位址即可連線。</p>
+            <div class="step-ip"><code data-cfg="serverAddress">play.example.com</code><button class="btn btn-sm btn-gold" type="button" data-copy="ip">複製</button></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= 伺服器介紹 ================= -->
+    <section class="section alt" id="about">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">ABOUT THE SERVER</p>
+          <h2>伺服器介紹</h2>
+          <p>完整的職業、劇情、秘境與經濟系統，在 Minecraft 裡體驗一款真正的仙俠 MMORPG。</p>
+        </header>
+
+        <div class="lore reveal">
+          <div class="lore-text">
+            <h3>世界觀｜神桃將謝之時</h3>
+            <p>傳說穿過一片落英繽紛的桃林，盡頭的山洞後藏著一處與世隔絕的仙境。千年來，湖心的<em>千年神桃樹</em>以花中靈氣滋養萬物，讓這裡四季如春。</p>
+            <p>直到某日，北方的<em>幽冥裂隙</em>悄然開啟，濁氣隨霧氣蔓延——桃花一夜凋零，妖物橫行，雲夢澤蒙上陰影。桃源村的長老點燃引路燈，向外界廣召有緣人。</p>
+            <p>循著燈火入境的冒險者被稱為<em>「修行者」</em>——而你，就是其中之一。</p>
+          </div>
+          <div class="lore-card pixel-box">
+            <h4>修行者的使命</h4>
+            <ol class="mission">
+              <li><b>1</b><span>走遍七大區域，收集散落各地的「桃靈」</span></li>
+              <li><b>2</b><span>擊敗各地妖王，淨化被濁氣侵蝕的土地</span></li>
+              <li><b>3</b><span>與宗門同伴並肩作戰，攻入幽冥殿</span></li>
+              <li><b>4</b><span>讓千年神桃重新盛開，守護仙境的春天</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <ul class="features">
+          <li class="feature pixel-box reveal"><span class="icon-badge" data-icon="shield"></span><div><h3>六大職業</h3><p>劍修、符術師、羽弓手、影刃、藥師、御靈師，各有獨立技能樹與定位。</p></div></li>
+          <li class="feature pixel-box reveal"><span class="icon-badge" data-icon="star"></span><div><h3>三階轉職</h3><p>Lv.30 一轉、Lv.70 二轉選擇道途、Lv.100 覺醒飛升，解鎖專屬技能與外觀。</p></div></li>
+          <li class="feature pixel-box reveal"><span class="icon-badge" data-icon="scroll"></span><div><h3>主線劇情</h3><p>全中文劇情任務串起七大區域，另有支線、每日任務與每週委託。</p></div></li>
+          <li class="feature pixel-box reveal"><span class="icon-badge" data-icon="gate"></span><div><h3>秘境副本</h3><p>六座副本、三種難度，從 4 人小隊到 15 人團隊副本，BOSS 機制各不相同。</p></div></li>
+          <li class="feature pixel-box reveal"><span class="icon-badge" data-icon="skull"></span><div><h3>世界妖王</h3><p>每日固定時段降臨，全服玩家合力討伐，依傷害排名發放獎勵。</p></div></li>
+          <li class="feature pixel-box reveal"><span class="icon-badge" data-icon="flag"></span><div><h3>宗門系統</h3><p>創立宗門、擴建宗門領地與共享倉庫，每週六晚間開打宗門戰。</p></div></li>
+          <li class="feature pixel-box reveal"><span class="icon-badge" data-icon="anvil"></span><div><h3>煉器強化</h3><p>五種裝備品階、+15 強化、寶石鑲嵌與套裝效果，打造專屬配裝。</p></div></li>
+          <li class="feature pixel-box reveal"><span class="icon-badge" data-icon="potion"></span><div><h3>生活技能</h3><p>採藥、煉丹、採礦、鍛造、釣魚、烹飪——生產職人也能富甲一方。</p></div></li>
+          <li class="feature pixel-box reveal"><span class="icon-badge" data-icon="paw"></span><div><h3>靈寵與坐騎</h3><p>野外捕捉或孵化靈寵並培養成長；仙鶴、靈鹿等坐騎讓你日行千里。</p></div></li>
+          <li class="feature pixel-box reveal"><span class="icon-badge" data-icon="coin"></span><div><h3>玩家經濟</h3><p>金幣全由遊戲內產出，拍賣場與玩家擺攤自由交易，物價由玩家決定。</p></div></li>
+          <li class="feature pixel-box reveal"><span class="icon-badge" data-icon="trophy"></span><div><h3>論劍台 PvP</h3><p>1v1 與 3v3 賽季排名，賽季結算發放限定稱號與外觀。</p></div></li>
+          <li class="feature pixel-box reveal"><span class="icon-badge" data-icon="gift"></span><div><h3>節慶活動</h3><p>春季桃花祭、中秋燈會與雙倍經驗週末，持續推出新內容。</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= 職業 ================= -->
+    <section class="section" id="classes">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">CLASSES</p>
+          <h2>六大職業</h2>
+          <p>每個職業都有兩條二轉道途與專屬覺醒技能，選擇最適合你的修行之路。</p>
+        </header>
+
+        <div class="class-tabs reveal" role="tablist" aria-label="職業列表">
+          <button class="class-tab" type="button" role="tab" id="tab-sword" aria-controls="panel-sword" aria-selected="true" style="--c:#ff8a6b"><span data-icon="sword"></span>劍修</button>
+          <button class="class-tab" type="button" role="tab" id="tab-mage" aria-controls="panel-mage" aria-selected="false" style="--c:#7fb2ff"><span data-icon="staff"></span>符術師</button>
+          <button class="class-tab" type="button" role="tab" id="tab-archer" aria-controls="panel-archer" aria-selected="false" style="--c:#8fdc56"><span data-icon="bow"></span>羽弓手</button>
+          <button class="class-tab" type="button" role="tab" id="tab-rogue" aria-controls="panel-rogue" aria-selected="false" style="--c:#b49bff"><span data-icon="dagger"></span>影刃</button>
+          <button class="class-tab" type="button" role="tab" id="tab-healer" aria-controls="panel-healer" aria-selected="false" style="--c:#ffd36b"><span data-icon="heart"></span>藥師</button>
+          <button class="class-tab" type="button" role="tab" id="tab-summoner" aria-controls="panel-summoner" aria-selected="false" style="--c:#4be3d8"><span data-icon="rune"></span>御靈師</button>
+        </div>
+
+        <!-- 劍修 -->
+        <div class="class-panel pixel-box" id="panel-sword" role="tabpanel" aria-labelledby="tab-sword" style="--c:#ff8a6b">
+          <div class="class-hero">
+            <div class="class-emblem" data-icon="sword"></div>
+            <h3>劍修<small>SWORDSMAN</small></h3>
+            <p class="class-role"><span>近戰</span><span>坦克</span></p>
+            <p class="class-diff">上手難度<span class="stars" aria-label="五顆星中的兩顆">★★<i>★★★</i></span></p>
+            <ul class="class-stats">
+              <li><span>攻擊</span><b style="--v:3"></b></li>
+              <li><span>防禦</span><b style="--v:5"></b></li>
+              <li><span>機動</span><b style="--v:2"></b></li>
+              <li><span>輔助</span><b style="--v:2"></b></li>
+            </ul>
+          </div>
+          <div class="class-body">
+            <p class="class-desc">以劍入道、以身為盾。身披重甲站在隊伍最前方，吸引妖物火力，是秘境副本中不可或缺的守護者。</p>
+            <h4>代表技能</h4>
+            <ul class="skill-list">
+              <li><b>金鐘罩</b><span>運起護體真氣 4 秒，受到的傷害降低 60%。</span></li>
+              <li><b>劍氣縱橫</b><span>橫掃周身，對範圍內所有敵人造成劍氣傷害。</span></li>
+              <li><b>鎮山吼</b><span>強制周圍敵人攻擊自己，並提升自身防禦。</span></li>
+              <li><b>踏雲突刺</b><span>向前疾衝，擊暈第一個命中的敵人。</span></li>
+            </ul>
+            <h4>轉職道途</h4>
+            <ol class="path">
+              <li><em>Lv.1</em><b>劍修</b></li>
+              <li><em>Lv.30 一轉</em><b>劍客</b></li>
+              <li><em>Lv.70 二轉</em><b>御劍仙／霸刀</b></li>
+              <li><em>Lv.100 覺醒</em><b>覺醒技・專屬外觀</b></li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 符術師 -->
+        <div class="class-panel pixel-box" id="panel-mage" role="tabpanel" aria-labelledby="tab-mage" style="--c:#7fb2ff" hidden>
+          <div class="class-hero">
+            <div class="class-emblem" data-icon="staff"></div>
+            <h3>符術師<small>TALISMAN MAGE</small></h3>
+            <p class="class-role"><span>遠程</span><span>範圍輸出</span></p>
+            <p class="class-diff">上手難度<span class="stars" aria-label="五顆星中的三顆">★★★<i>★★</i></span></p>
+            <ul class="class-stats">
+              <li><span>攻擊</span><b style="--v:5"></b></li>
+              <li><span>防禦</span><b style="--v:1"></b></li>
+              <li><span>機動</span><b style="--v:2"></b></li>
+              <li><span>輔助</span><b style="--v:3"></b></li>
+            </ul>
+          </div>
+          <div class="class-body">
+            <p class="class-desc">以符籙驅使雷、冰、火三種術法，擅長大範圍清怪與控場，是隊伍中的火力核心。</p>
+            <h4>代表技能</h4>
+            <ul class="skill-list">
+              <li><b>五雷符</b><span>召下落雷，對目標與周圍敵人造成傷害。</span></li>
+              <li><b>玄冰咒</b><span>冰封周圍所有敵人 2 秒。</span></li>
+              <li><b>三昧真火</b><span>持續灼燒前方扇形區域內的敵人。</span></li>
+              <li><b>天雷引</b><span>蓄力 2 秒後引落九道天雷。</span></li>
+            </ul>
+            <h4>轉職道途</h4>
+            <ol class="path">
+              <li><em>Lv.1</em><b>符術師</b></li>
+              <li><em>Lv.30 一轉</em><b>符師</b></li>
+              <li><em>Lv.70 二轉</em><b>雷法天師／丹火真人</b></li>
+              <li><em>Lv.100 覺醒</em><b>覺醒技・專屬外觀</b></li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 羽弓手 -->
+        <div class="class-panel pixel-box" id="panel-archer" role="tabpanel" aria-labelledby="tab-archer" style="--c:#8fdc56" hidden>
+          <div class="class-hero">
+            <div class="class-emblem" data-icon="bow"></div>
+            <h3>羽弓手<small>ARCHER</small></h3>
+            <p class="class-role"><span>遠程</span><span>持續輸出</span></p>
+            <p class="class-diff">上手難度<span class="stars" aria-label="五顆星中的三顆">★★★<i>★★</i></span></p>
+            <ul class="class-stats">
+              <li><span>攻擊</span><b style="--v:4"></b></li>
+              <li><span>防禦</span><b style="--v:2"></b></li>
+              <li><span>機動</span><b style="--v:4"></b></li>
+              <li><span>輔助</span><b style="--v:2"></b></li>
+            </ul>
+          </div>
+          <div class="class-body">
+            <p class="class-desc">身輕如燕、百步穿楊。保持距離精準射擊，搭配陷阱與位移技能在戰場上靈活穿梭。</p>
+            <h4>代表技能</h4>
+            <ul class="skill-list">
+              <li><b>連珠箭</b><span>一次射出 5 支箭矢，覆蓋前方扇形範圍。</span></li>
+              <li><b>落梅陷阱</b><span>佈下會爆裂的花瓣陷阱，緩速踩中的敵人。</span></li>
+              <li><b>燕返</b><span>向後躍起並同時射擊，拉開與敵人的距離。</span></li>
+              <li><b>鷹眼</b><span>專注瞄準，下一次攻擊必定暴擊。</span></li>
+            </ul>
+            <h4>轉職道途</h4>
+            <ol class="path">
+              <li><em>Lv.1</em><b>羽弓手</b></li>
+              <li><em>Lv.30 一轉</em><b>獵羽</b></li>
+              <li><em>Lv.70 二轉</em><b>神射手／風行者</b></li>
+              <li><em>Lv.100 覺醒</em><b>覺醒技・專屬外觀</b></li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 影刃 -->
+        <div class="class-panel pixel-box" id="panel-rogue" role="tabpanel" aria-labelledby="tab-rogue" style="--c:#b49bff" hidden>
+          <div class="class-hero">
+            <div class="class-emblem" data-icon="dagger"></div>
+            <h3>影刃<small>ASSASSIN</small></h3>
+            <p class="class-role"><span>近戰</span><span>爆發</span></p>
+            <p class="class-diff">上手難度<span class="stars" aria-label="五顆星中的四顆">★★★★<i>★</i></span></p>
+            <ul class="class-stats">
+              <li><span>攻擊</span><b style="--v:5"></b></li>
+              <li><span>防禦</span><b style="--v:1"></b></li>
+              <li><span>機動</span><b style="--v:5"></b></li>
+              <li><span>輔助</span><b style="--v:1"></b></li>
+            </ul>
+          </div>
+          <div class="class-body">
+            <p class="class-desc">隱身於桃花陰影之中，瞬間爆發擊殺高價值目標，是論劍台上最令人畏懼的職業。</p>
+            <h4>代表技能</h4>
+            <ul class="skill-list">
+              <li><b>隱匿</b><span>進入潛行狀態，移動速度提升。</span></li>
+              <li><b>背刺</b><span>從背後攻擊，造成 3 倍傷害。</span></li>
+              <li><b>迷煙</b><span>擲出煙霧，使範圍內的敵人失去目標。</span></li>
+              <li><b>鬼步</b><span>瞬間移動至目標身後。</span></li>
+            </ul>
+            <h4>轉職道途</h4>
+            <ol class="path">
+              <li><em>Lv.1</em><b>影刃</b></li>
+              <li><em>Lv.30 一轉</em><b>影刺</b></li>
+              <li><em>Lv.70 二轉</em><b>無影／毒蠍</b></li>
+              <li><em>Lv.100 覺醒</em><b>覺醒技・專屬外觀</b></li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 藥師 -->
+        <div class="class-panel pixel-box" id="panel-healer" role="tabpanel" aria-labelledby="tab-healer" style="--c:#ffd36b" hidden>
+          <div class="class-hero">
+            <div class="class-emblem" data-icon="heart"></div>
+            <h3>藥師<small>HEALER</small></h3>
+            <p class="class-role"><span>治療</span><span>輔助</span></p>
+            <p class="class-diff">上手難度<span class="stars" aria-label="五顆星中的三顆">★★★<i>★★</i></span></p>
+            <ul class="class-stats">
+              <li><span>攻擊</span><b style="--v:2"></b></li>
+              <li><span>防禦</span><b style="--v:3"></b></li>
+              <li><span>機動</span><b style="--v:2"></b></li>
+              <li><span>輔助</span><b style="--v:5"></b></li>
+            </ul>
+          </div>
+          <div class="class-body">
+            <p class="class-desc">懸壺濟世、妙手回春。治療、護盾、復活樣樣精通，是挑戰高難度秘境時的隊伍核心。</p>
+            <h4>代表技能</h4>
+            <ul class="skill-list">
+              <li><b>回春術</b><span>持續回復範圍內隊友的生命。</span></li>
+              <li><b>護體罡氣</b><span>為隊友施加可吸收傷害的護盾。</span></li>
+              <li><b>清心咒</b><span>提升全隊的攻擊與防禦。</span></li>
+              <li><b>起死回生</b><span>復活倒下的隊友。</span></li>
+            </ul>
+            <h4>轉職道途</h4>
+            <ol class="path">
+              <li><em>Lv.1</em><b>藥師</b></li>
+              <li><em>Lv.30 一轉</em><b>杏林醫師</b></li>
+              <li><em>Lv.70 二轉</em><b>藥王／天音</b></li>
+              <li><em>Lv.100 覺醒</em><b>覺醒技・專屬外觀</b></li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 御靈師 -->
+        <div class="class-panel pixel-box" id="panel-summoner" role="tabpanel" aria-labelledby="tab-summoner" style="--c:#4be3d8" hidden>
+          <div class="class-hero">
+            <div class="class-emblem" data-icon="rune"></div>
+            <h3>御靈師<small>SUMMONER</small></h3>
+            <p class="class-role"><span>召喚</span><span>控場</span></p>
+            <p class="class-diff">上手難度<span class="stars" aria-label="五顆星中的五顆">★★★★★</span></p>
+            <ul class="class-stats">
+              <li><span>攻擊</span><b style="--v:4"></b></li>
+              <li><span>防禦</span><b style="--v:2"></b></li>
+              <li><span>機動</span><b style="--v:2"></b></li>
+              <li><span>輔助</span><b style="--v:4"></b></li>
+            </ul>
+          </div>
+          <div class="class-body">
+            <p class="class-desc">與山林靈獸締結契約，同時操控多隻靈獸作戰，是上限極高的進階職業。</p>
+            <h4>代表技能</h4>
+            <ul class="skill-list">
+              <li><b>召喚靈狐</b><span>召喚兩隻靈狐協同作戰。</span></li>
+              <li><b>石靈守衛</b><span>召喚可嘲諷敵人的石靈守衛。</span></li>
+              <li><b>心神相連</b><span>靈獸替你分擔受到的傷害。</span></li>
+              <li><b>百獸狂嘯</b><span>所有靈獸進入狂暴狀態。</span></li>
+            </ul>
+            <h4>轉職道途</h4>
+            <ol class="path">
+              <li><em>Lv.1</em><b>御靈師</b></li>
+              <li><em>Lv.30 一轉</em><b>馭靈者</b></li>
+              <li><em>Lv.70 二轉</em><b>萬獸師／傀儡師</b></li>
+              <li><em>Lv.100 覺醒</em><b>覺醒技・專屬外觀</b></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 成長系統 ================= -->
+    <section class="section alt" id="growth">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">GROWTH</p>
+          <h2>成長系統</h2>
+          <p>從初入仙境到覺醒飛升，每一步都有明確的目標。</p>
+        </header>
+        <ol class="ladder reveal">
+          <li><b>Lv.1</b><span>踏入仙境</span></li>
+          <li><b>Lv.30</b><span>一轉</span></li>
+          <li><b>Lv.70</b><span>二轉・選擇道途</span></li>
+          <li><b>Lv.100</b><span>覺醒飛升</span></li>
+          <li><b>Lv.120</b><span>等級上限</span></li>
+        </ol>
+        <div class="growth-grid">
+          <article class="growth-card pixel-box reveal">
+            <h3><span class="icon-badge" data-icon="star"></span>屬性分配</h3>
+            <ul class="chips">
+              <li class="chip">力量</li><li class="chip">靈力</li><li class="chip">身法</li><li class="chip">根骨</li><li class="chip">悟性</li>
+            </ul>
+            <p>每升一級獲得 3 點屬性點，可自由分配打造專屬流派；桃源村的長老可協助重置屬性。</p>
+          </article>
+          <article class="growth-card pixel-box reveal">
+            <h3><span class="icon-badge" data-icon="anvil"></span>裝備品階與強化</h3>
+            <ul class="chips">
+              <li class="chip r-common">凡品</li><li class="chip r-uncommon">良品</li><li class="chip r-rare">珍品</li><li class="chip r-epic">極品</li><li class="chip r-legend">仙品</li>
+            </ul>
+            <p>裝備可強化至 +15、鑲嵌寶石並觸發套裝效果。+10 以上強化失敗會降階，可使用遊戲內煉製的護器符保護。</p>
+          </article>
+          <article class="growth-card pixel-box reveal">
+            <h3><span class="icon-badge" data-icon="potion"></span>生活技能</h3>
+            <ul class="chips">
+              <li class="chip">採藥</li><li class="chip">煉丹</li><li class="chip">採礦</li><li class="chip">鍛造</li><li class="chip">伐木</li><li class="chip">釣魚</li><li class="chip">烹飪</li><li class="chip">製符</li>
+            </ul>
+            <p>每項生活技能上限 Lv.50，高等級可煉製稀有丹藥與裝備，並在拍賣場自由交易。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 地圖預覽 ================= -->
+    <section class="section" id="map">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">WORLD MAP</p>
+          <h2>地圖預覽｜第一人稱漫遊</h2>
+          <p>從桃源村出發，穿過牌坊與桃林古道，站上觀景台眺望湖心的千年神桃樹。</p>
+        </header>
+        <a class="map-frame pixel-box reveal" href="map.html">
+          <img src="images/map-preview.jpg" width="1600" height="900" loading="lazy" alt="以第一人稱視角從觀景台眺望桃花仙境：前方九曲紅橋通往湖心島上盛開的千年神桃樹，右側為七重桃花塔，左上方是懸浮天際的蓬萊浮島與飛瀑，遠方是青嵐石峰群。">
+          <span class="map-play"><span class="map-play-icon" aria-hidden="true">▶</span>進入第一人稱地圖導覽</span>
+        </a>
+        <div class="map-sub">
+        <figure class="map-aerial pixel-box reveal">
+          <img src="images/map-village.jpg" width="1600" height="900" loading="lazy" alt="鳥瞰桃源村：石板古道兩旁是黑瓦紅柱的民居與燈籠，穿過紅色牌坊後通往觀景台、雲夢澤與千年神桃樹。">
+          <figcaption>鳥瞰桃源村：石板古道穿過牌坊，直通觀景台與雲夢澤。</figcaption>
+        </figure>
+        <ul class="landmarks">
+          <li class="pixel-box reveal" style="--zc:#8fdc56"><h4>桃源村</h4><p>新手村與主城，所有冒險的起點。</p></li>
+          <li class="pixel-box reveal" style="--zc:#ff9fbd"><h4>千年神桃樹</h4><p>雲夢澤湖心島上，仙境靈氣的源頭。</p></li>
+          <li class="pixel-box reveal" style="--zc:#ff8a6b"><h4>七重桃花塔</h4><p>東岸高塔，塔頂可俯瞰整片仙境。</p></li>
+          <li class="pixel-box reveal" style="--zc:#c9b3ff"><h4>蓬萊浮島</h4><p>懸浮天際的仙島，飛瀑自島緣傾瀉。</p></li>
+          <li class="pixel-box reveal" style="--zc:#7fc7a0"><h4>青嵐峰</h4><p>北方拔地而起的石峰群，雲霧繚繞。</p></li>
+          <li class="pixel-box reveal" style="--zc:#6fd4e0"><h4>雲夢澤</h4><p>環抱神桃樹的湖澤，九曲紅橋橫跨水面。</p></li>
+        </ul>
+        </div>
+        <p class="note">※ 地圖預覽為示意場景，實際地形與建築以遊戲內為準。</p>
+      </div>
+    </section>
+
+    <!-- ================= 世界與副本 ================= -->
+    <section class="section alt" id="world">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">WORLD · DUNGEONS</p>
+          <h2>七大區域・秘境副本</h2>
+          <p>跟著等級推進解鎖新區域，每個區域都有專屬劇情、妖物與秘境。</p>
+        </header>
+
+        <div class="journey reveal" aria-hidden="true">
+          <span style="--w:10;--zc:#8fdc56"></span>
+          <span style="--w:15;--zc:#ff9fbd"></span>
+          <span style="--w:15;--zc:#6fd4e0"></span>
+          <span style="--w:20;--zc:#7fc7a0"></span>
+          <span style="--w:20;--zc:#ff6f4c"></span>
+          <span style="--w:20;--zc:#c9b3ff"></span>
+          <span style="--w:20;--zc:#9b5cff"></span>
+        </div>
+        <div class="journey-scale" aria-hidden="true"><span>LV.1</span><span>LV.120</span></div>
+
+        <ol class="zones">
+          <li class="zone pixel-box reveal" style="--zc:#8fdc56"><span class="lv">LV.1–10</span><h4>桃源村</h4><p>新手村與主城：教學任務、職業選擇、生活技能入門。</p></li>
+          <li class="zone pixel-box reveal" style="--zc:#ff9fbd"><span class="lv">LV.10–25</span><h4>落英林</h4><p>漫山桃花的森林，首座副本「狐妖洞」。</p></li>
+          <li class="zone pixel-box reveal" style="--zc:#6fd4e0"><span class="lv">LV.25–40</span><h4>雲夢澤</h4><p>霧氣繚繞的湖澤，一轉任務與「沉龍殿」。</p></li>
+          <li class="zone pixel-box reveal" style="--zc:#7fc7a0"><span class="lv">LV.40–60</span><h4>青嵐峰</h4><p>拔地而起的石峰群，飛瀑與「青嵐劍塚」。</p></li>
+          <li class="zone pixel-box reveal" style="--zc:#ff6f4c"><span class="lv">LV.60–80</span><h4>赤焰谷</h4><p>地火噴湧的峽谷，二轉試煉之地。</p></li>
+          <li class="zone pixel-box reveal" style="--zc:#c9b3ff"><span class="lv">LV.80–100</span><h4>蓬萊浮島</h4><p>懸浮天際的仙島，需乘坐仙鶴前往。</p></li>
+          <li class="zone pixel-box reveal" style="--zc:#9b5cff"><span class="lv">LV.100+</span><h4>幽冥裂隙</h4><p>濁氣源頭，團隊副本「幽冥殿」。</p></li>
+        </ol>
+
+        <h3 class="sub-head reveal">秘境副本</h3>
+        <div class="table-wrap pixel-box reveal">
+          <table class="data">
+            <thead>
+              <tr><th scope="col">副本</th><th scope="col">建議等級</th><th scope="col">人數</th><th scope="col">難度</th><th scope="col">主要掉落</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="副本">狐妖洞</td><td data-label="建議等級">Lv.15</td><td data-label="人數">1–4 人</td><td data-label="難度"><span class="diff d-n">普通</span></td><td data-label="主要掉落">良品武器、狐尾素材</td></tr>
+              <tr><td data-label="副本">沉龍殿</td><td data-label="建議等級">Lv.35</td><td data-label="人數">2–5 人</td><td data-label="難度"><span class="diff d-n">普通</span><span class="diff d-h">困難</span></td><td data-label="主要掉落">珍品飾品、龍鱗</td></tr>
+              <tr><td data-label="副本">青嵐劍塚</td><td data-label="建議等級">Lv.55</td><td data-label="人數">3–5 人</td><td data-label="難度"><span class="diff d-n">普通</span><span class="diff d-h">困難</span></td><td data-label="主要掉落">珍品防具、劍魂石</td></tr>
+              <tr><td data-label="副本">赤焰煉獄</td><td data-label="建議等級">Lv.75</td><td data-label="人數">4–6 人</td><td data-label="難度"><span class="diff d-h">困難</span><span class="diff d-x">地獄</span></td><td data-label="主要掉落">極品武器、強化石</td></tr>
+              <tr><td data-label="副本">蓬萊仙宮</td><td data-label="建議等級">Lv.95</td><td data-label="人數">5–8 人</td><td data-label="難度"><span class="diff d-h">困難</span><span class="diff d-x">地獄</span></td><td data-label="主要掉落">極品套裝</td></tr>
+              <tr><td data-label="副本" class="raid">幽冥殿（團隊）</td><td data-label="建議等級">Lv.110</td><td data-label="人數">8–15 人</td><td data-label="難度"><span class="diff d-x">地獄</span></td><td data-label="主要掉落">仙品裝備、覺醒素材</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">副本次數於每週一 05:00 重置。</p>
+
+        <h3 class="sub-head reveal">世界妖王</h3>
+        <div class="boss-next pixel-box reveal">
+          <span class="boss-next-icon" data-icon="skull" aria-hidden="true"></span>
+          <div class="boss-next-text">
+            <span class="label">下一場世界妖王</span>
+            <strong data-boss="name">—</strong>
+            <span class="where" data-boss="zone"></span>
+          </div>
+          <div class="countdown-wrap">
+            <span class="label">距離降臨</span>
+            <span class="countdown" data-boss="countdown">--:--:--</span>
+          </div>
+        </div>
+        <ul class="bosses">
+          <li class="boss pixel-box reveal"><div class="boss-time">20:00<small>每日</small></div><div><h4>九尾妖狐</h4><p>落英林・建議 Lv.25 以上</p><p>依傷害排名發放珍品素材與金幣。</p></div></li>
+          <li class="boss pixel-box reveal"><div class="boss-time">22:00<small>每日</small></div><div><h4>蛟龍「滄溟」</h4><p>雲夢澤・建議 Lv.40 以上</p><p>擊敗後全服掉落龍鱗寶箱。</p></div></li>
+          <li class="boss pixel-box reveal"><div class="boss-time">15:00<small>週六、日</small></div><div><h4>熔岩巨獸「赤焱」</h4><p>赤焰谷・建議 Lv.60 以上</p><p>週末限定，掉落極品強化石。</p></div></li>
+        </ul>
+        <p class="note">時間皆為台灣時間（UTC+8）。</p>
+      </div>
+    </section>
+
+    <!-- ================= 新手指南 ================= -->
+    <section class="section" id="guide">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">BEGINNER'S GUIDE</p>
+          <h2>新手指南</h2>
+          <p>第一次入境？先看這裡，少走一點冤枉路。</p>
+        </header>
+        <div class="guide-grid">
+          <div class="guide-card pixel-box reveal">
+            <h3>入門六件事</h3>
+            <ol class="tips">
+              <li>首次進入時會自動下載伺服器材質包，請選擇「是」，才能顯示自訂裝備與介面。</li>
+              <li>跟著桃源村的引路童子完成教學任務，Lv.5 即可選擇職業。</li>
+              <li>輸入 <code>/menu</code> 開啟主選單，任務、技能、背包與設定都在這裡。</li>
+              <li>打不過的秘境記得找隊友！組隊可共享經驗值並獲得掉落加成。</li>
+              <li>每天上線完成每日任務與妖王討伐，是最穩定的成長方式。</li>
+              <li>請遵守伺服器規範：禁止外掛、惡意 PK、洗頻與騷擾其他玩家。</li>
+            </ol>
+          </div>
+          <div class="guide-card pixel-box reveal">
+            <h3>常用指令</h3>
+            <ul class="cmds">
+              <li><code>/menu</code><span>開啟主選單</span></li>
+              <li><code>/spawn</code><span>回到主城桃源村</span></li>
+              <li><code>/warp &lt;地點&gt;</code><span>傳送至已解鎖的傳送點</span></li>
+              <li><code>/skills</code><span>開啟技能樹</span></li>
+              <li><code>/stats</code><span>分配屬性點</span></li>
+              <li><code>/party invite &lt;ID&gt;</code><span>邀請玩家組隊</span></li>
+              <li><code>/guild</code><span>開啟宗門選單</span></li>
+              <li><code>/ah</code><span>開啟拍賣場</span></li>
+              <li><code>/points</code><span>查詢贊助點數</span></li>
+              <li><code>/help</code><span>查看所有指令</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 贊助說明 ================= -->
+    <section class="section sponsor" id="sponsor">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">SPONSOR</p>
+          <h2>贊助說明</h2>
+          <p>主機、頻寬與內容開發都需要經費。贊助完全自願，是支持<span data-cfg="serverName">桃花仙境</span>長期營運的方式；作為感謝，我們會以「贊助點數」回饋。</p>
+        </header>
+
+        <div class="sponsor-top">
+          <div class="rate-card pixel-box reveal">
+            <p class="rate-label">贊助比例</p>
+            <p class="rate"><span class="rate-l">NT$1</span><span class="rate-eq">=</span><span class="rate-r">1 點</span></p>
+            <ul class="rate-points">
+              <li>固定 1:1 換算，贊助多少元就獲得多少點</li>
+              <li>確認付款後 24 小時內入帳</li>
+              <li>遊戲內輸入 <code>/points</code> 查詢點數餘額</li>
+              <li>點數僅用於兌換外觀與服務類道具</li>
+            </ul>
+          </div>
+          <div class="calc-card pixel-box reveal">
+            <label for="calcAmount" class="calc-label">贊助金額試算（新台幣）</label>
+            <div class="calc-input"><span>NT$</span><input id="calcAmount" type="number" inputmode="numeric" min="1" max="1000000" step="1" value="500"></div>
+            <div class="calc-quick" aria-label="快速選擇金額">
+              <button type="button" data-amount="100">100</button>
+              <button type="button" data-amount="300">300</button>
+              <button type="button" data-amount="500">500</button>
+              <button type="button" data-amount="1000">1000</button>
+              <button type="button" data-amount="3000">3000</button>
+            </div>
+            <p class="calc-result">可獲得<b data-calc="points">500</b>點</p>
+            <a class="btn btn-gold btn-block" data-mailto="sponsor" href="mailto:maplemoney30678@gmail.com">寄信申請贊助</a>
+          </div>
+        </div>
+
+        <h3 class="sub-head reveal">贊助流程</h3>
+        <ol class="flow">
+          <li class="pixel-box reveal"><span class="flow-no">1</span><h4>寄信給客服</h4><p>寄信至 <a data-cfg="email" data-mailto="plain" href="mailto:maplemoney30678@gmail.com">maplemoney30678@gmail.com</a>，註明遊戲 ID 與贊助金額。</p></li>
+          <li class="pixel-box reveal"><span class="flow-no">2</span><h4>取得付款資訊</h4><p>客服會回信提供付款方式，請依信中指示完成付款。</p></li>
+          <li class="pixel-box reveal"><span class="flow-no">3</span><h4>回覆付款證明</h4><p>付款後回覆同一封信，附上付款截圖或帳號末五碼。</p></li>
+          <li class="pixel-box reveal"><span class="flow-no">4</span><h4>點數入帳</h4><p>確認後 24 小時內入帳，上線輸入 <code>/points</code> 即可查詢。</p></li>
+        </ol>
+
+        <div class="template pixel-box reveal">
+          <div class="template-head">
+            <h4>來信範本</h4>
+            <div>
+              <button class="btn btn-sm btn-ghost" type="button" data-copy="template">複製範本</button>
+              <a class="btn btn-sm btn-gold" data-mailto="sponsor" href="mailto:maplemoney30678@gmail.com">直接寄信</a>
+            </div>
+          </div>
+          <pre id="mailTemplate">主旨：【贊助申請】遊戲 ID：（填寫你的 ID）
+
+遊戲 ID：
+贊助金額：NT$ 500（500 點）
+預計付款方式：（例：ATM 轉帳、超商代碼）
+其他備註：</pre>
+        </div>
+
+        <h3 class="sub-head reveal">點數可以兌換什麼？</h3>
+        <p class="sub-lead reveal">點數商城只提供<strong>外觀與服務類</strong>道具，<strong>不販售任何影響戰力或遊戲平衡的物品</strong>——不贊助的玩家一樣能取得所有裝備。</p>
+        <ul class="shop">
+          <li class="pixel-box reveal"><span class="shop-ico" data-icon="crown"></span><h4>專屬稱號</h4><p>聊天室前綴稱號</p><b>100 點起</b></li>
+          <li class="pixel-box reveal"><span class="shop-ico" data-icon="shirt"></span><h4>時裝外觀</h4><p>仙俠風格限定服飾</p><b>300 點起</b></li>
+          <li class="pixel-box reveal"><span class="shop-ico" data-icon="sword"></span><h4>武器外觀</h4><p>不改變任何數值</p><b>400 點起</b></li>
+          <li class="pixel-box reveal"><span class="shop-ico" data-icon="star"></span><h4>粒子特效</h4><p>桃花瓣、流光等特效</p><b>300 點起</b></li>
+          <li class="pixel-box reveal"><span class="shop-ico" data-icon="paw"></span><h4>靈寵・坐騎外觀</h4><p>僅改變外觀造型</p><b>500 點起</b></li>
+          <li class="pixel-box reveal"><span class="shop-ico" data-icon="scroll"></span><h4>角色改名卡</h4><p>更改遊戲內顯示名稱</p><b>200 點</b></li>
+        </ul>
+        <p class="note">※ 以上為示意，實際品項與點數以遊戲內點數商城為準。</p>
+
+        <h3 class="sub-head reveal">累積贊助榮譽</h3>
+        <ol class="tiers">
+          <li class="tier pixel-box reveal" style="--t:#8fdc56"><span class="tier-amt">累積 NT$300</span><h4>桃花使者</h4><p>專屬聊天稱號</p></li>
+          <li class="tier pixel-box reveal" style="--t:#ff9fbd"><span class="tier-amt">累積 NT$1,000</span><h4>桃源守護者</h4><p>稱號＋登入廣播特效</p></li>
+          <li class="tier pixel-box reveal" style="--t:#b49bff"><span class="tier-amt">累積 NT$3,000</span><h4>仙境貴客</h4><p>稱號＋限定時裝一套</p></li>
+          <li class="tier pixel-box reveal" style="--t:#ffb066"><span class="tier-amt">累積 NT$6,000</span><h4>桃花仙尊</h4><p>稱號＋桃源村名人堂留名</p></li>
+        </ol>
+
+        <div class="sponsor-bottom">
+          <div class="rules pixel-box reveal">
+            <h3>贊助注意事項</h3>
+            <ol>
+              <li>贊助屬自願性質，用於支持伺服器營運，並非購買商品。</li>
+              <li>點數比例固定為 <strong>NT$1 = 1 點</strong>。點數僅限本伺服器內使用，不可兌換現金、不可轉讓或交易。</li>
+              <li>未滿 18 歲的玩家，請先取得父母或法定代理人同意後再贊助。</li>
+              <li>點數入帳後即視為服務已提供，恕不受理退款；若付款後 3 日內未入帳，請來信客服處理。</li>
+              <li>官方唯一客服信箱為 <a data-cfg="email" data-mailto="plain" href="mailto:maplemoney30678@gmail.com">maplemoney30678@gmail.com</a>。工作人員不會索取你的密碼，也不會要求你匯款到信件以外的帳戶，請小心詐騙。</li>
+              <li>以盜刷、詐騙等不當方式取得點數者，將收回點數並永久停權。</li>
+              <li>伺服器保留調整點數商城品項與本說明的權利，異動將於官網公告。</li>
+              <li>本伺服器與 Mojang Studios、Microsoft 無任何關聯，贊助款項不會支付給 Mojang 或 Microsoft。</li>
+            </ol>
+          </div>
+          <div class="faq reveal">
+            <h3>常見問題</h3>
+            <details class="pixel-box"><summary>贊助後多久會收到點數？</summary><p>確認付款後 24 小時內入帳，假日可能稍有延遲。入帳後上線輸入 <code>/points</code> 即可查詢。</p></details>
+            <details class="pixel-box"><summary>可以幫朋友贊助嗎？</summary><p>可以。寄信時填寫朋友的遊戲 ID，點數會直接入帳到該角色。</p></details>
+            <details class="pixel-box"><summary>不贊助也能玩得開心嗎？</summary><p>當然。所有影響戰力的裝備與道具都能在遊戲內取得，點數只能兌換外觀與服務類道具。</p></details>
+            <details class="pixel-box"><summary>點數會過期嗎？</summary><p>不會，點數會一直保留在你的帳號中。</p></details>
+            <details class="pixel-box"><summary>寄信後沒有收到回覆？</summary><p>請先檢查垃圾郵件匣；若超過 48 小時仍未收到回覆，請再寄一次信。</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 下載 ================= -->
+    <section class="section alt" id="download">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">DOWNLOAD</p>
+          <h2>下載遊戲</h2>
+          <p>所有遊戲檔案請一律從 Minecraft 官方網站取得。</p>
+        </header>
+        <div class="download-card pixel-box reveal">
+          <div class="dl-icon" data-icon="download"></div>
+          <div class="dl-body">
+            <h3>Minecraft 官方啟動器</h3>
+            <p>支援 Windows、macOS 與 Linux。下載並登入 Microsoft 帳號後，選擇 Java 版即可加入本伺服器。</p>
+            <ul class="dl-meta">
+              <li>官方網站 minecraft.net</li>
+              <li>需正版 Minecraft: Java Edition</li>
+              <li>建議版本：<span data-cfg="version">Java 版 1.20.4 – 1.21.x</span></li>
+            </ul>
+          </div>
+          <a class="btn btn-green btn-lg" href="https://www.minecraft.net/zh-hant/download" data-cfg-href="downloadUrl" target="_blank" rel="noopener">前往官方網站下載</a>
+        </div>
+        <div class="dl-notes">
+          <div class="pixel-box reveal"><h4>安全提醒</h4><p>本伺服器不提供任何客戶端或「免安裝版」下載。網路上標榜免費或破解的版本可能含有惡意程式，請勿下載。</p></div>
+          <div class="pixel-box reveal"><h4>伺服器材質包</h4><p>首次進入伺服器會自動下載材質包，請選擇「是」以顯示自訂裝備與介面。</p></div>
+          <div class="pixel-box reveal"><h4>連線位址</h4><div class="ip-inline"><code data-cfg="serverAddress">play.example.com</code><button class="btn btn-sm btn-gold" type="button" data-copy="ip">複製</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 客服 ================= -->
+    <section class="section" id="support">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">SUPPORT</p>
+          <h2>客服中心</h2>
+          <p>贊助、帳號、BUG 回報或檢舉，都可以寄信給我們。</p>
+        </header>
+        <div class="support-grid">
+          <div class="mail-card pixel-box reveal">
+            <div class="mail-icon" data-icon="mail"></div>
+            <p class="mail-label">官方客服信箱</p>
+            <a class="mail-addr" data-cfg="email" data-mailto="plain" href="mailto:maplemoney30678@gmail.com">maplemoney30678@gmail.com</a>
+            <div class="mail-actions">
+              <a class="btn btn-gold" data-mailto="support" href="mailto:maplemoney30678@gmail.com">寄信給客服</a>
+              <button class="btn btn-ghost" type="button" data-copy="email">複製信箱</button>
+            </div>
+            <p class="mail-note">一般於 24–48 小時內回覆，假日可能稍有延遲。</p>
+          </div>
+          <div class="support-info">
+            <div class="pixel-box reveal">
+              <h4>來信請附上</h4>
+              <ul class="check">
+                <li>你的遊戲 ID</li>
+                <li>問題類型與詳細描述</li>
+                <li>發生時間與相關截圖</li>
+              </ul>
+            </div>
+            <div class="pixel-box reveal">
+              <h4>服務項目</h4>
+              <ul class="tags">
+                <li>贊助與點數</li><li>帳號問題</li><li>道具異常</li><li>BUG 回報</li><li>違規檢舉</li><li>合作洽談</li>
+              </ul>
+            </div>
+            <div class="pixel-box warn reveal">
+              <h4>防詐騙提醒</h4>
+              <p>官方唯一客服信箱為本頁列出的信箱。工作人員絕不會索取你的密碼，也不會要求你匯款到信件以外的帳戶。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 頁尾 ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <a class="footer-brand" href="#home">
+          <svg class="logo-cube" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path d="M16 2 30 9 16 16 2 9Z" fill="#ffa6c4"/>
+            <path d="M2 9 16 16V30L2 23Z" fill="#8b5a2b"/>
+            <path d="M30 9 16 16V30L30 23Z" fill="#6e4520"/>
+            <path d="M2 9 16 16V19.5L2 12.5Z" fill="#f28bb0"/>
+            <path d="M30 9 16 16V19.5L30 12.5Z" fill="#d46b93"/>
+          </svg>
+          <strong data-cfg="serverName">桃花仙境</strong>
+        </a>
+        <nav class="footer-links" aria-label="頁尾導覽">
+          <a href="#about">伺服器介紹</a>
+          <a href="map.html">地圖導覽</a>
+          <a href="#sponsor">贊助說明</a>
+          <a href="#download">下載</a>
+          <a href="#support">客服中心</a>
+        </nav>
+      </div>
+      <p class="copyright">© <span data-year>2026</span> <span data-cfg="serverName">桃花仙境</span>. All rights reserved.</p>
+      <p class="disclaimer">NOT AN OFFICIAL MINECRAFT SERVICE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.<br>本網站為玩家自營之 Minecraft 伺服器網站，與 Mojang Studios 及 Microsoft 無任何關聯，亦未經其認可。Minecraft 為 Mojang Synergies AB 之商標。</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
